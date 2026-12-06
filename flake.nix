@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nix-cachyos-kernel.url = "github:xddxdd/nix-cachyos-kernel/release";
 
     impermanence = {
@@ -22,7 +22,7 @@
     };
 
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -32,7 +32,7 @@
     };
 
     stylix = {
-      url = "github:nix-community/stylix/release-26.05";
+      url = "github:nix-community/stylix/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -46,15 +46,15 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    niri = {
-      url = "github:sodiboo/niri-flake";
+    shojiwm = {
+      url = "github:bea4dev/ShojiWM";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    mango = {
-      url = "github:mangowm/mango";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
+    #niri = {
+    #  url = "github:sodiboo/niri-flake";
+    #  inputs.nixpkgs.follows = "nixpkgs";
+    #};
 
     zen-browser = {
       url = "github:Benzenec6h6/zen-browser-flake";
@@ -78,7 +78,7 @@
     nixpkgs,
     #nixpkgs-unstable,
     nix-cachyos-kernel,
-    niri,
+    #niri,
     ...
   } @ inputs: let
     self = inputs.self;
@@ -98,7 +98,7 @@
               #nur.overlays.default
               #nix-cachyos-kernel.overlays.default
               nix-cachyos-kernel.overlays.pinned
-              niri.overlays.niri
+              #niri.overlays.niri
               /*
               (final: prev: {
                 unstable = import nixpkgs-unstable {

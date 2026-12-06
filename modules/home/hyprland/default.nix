@@ -125,4 +125,8 @@ in {
       ];
     };
   };
+
+  home.sessionVariables = {
+    HYPRLAND_CONFIG = "${config.xdg.configHome}/hypr/hyprland.conf";
+  };
 }

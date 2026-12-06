@@ -44,17 +44,24 @@
 
   boot = {
     initrd.systemd = {
-      enable = true;
+      #enable = true;
       tpm2.enable = true;
     };
     tmp.cleanOnBoot = true;
   };
 
-  services.journald.extraConfig = ''
-    SystemMaxUse=512M
-    SystemMaxFiles=200
-    MaxRetentionSec=14day
-  '';
+  #services.journald.extraConfig = ''
+  #  SystemMaxUse=512M
+  #  SystemMaxFiles=200
+  #  MaxRetentionSec=14day
+  #'';
+
+  services.journald.settings.Journal = {
+    SystemMaxUse = "512M";
+    SystemMaxFiles = "200";
+    MaxRetentionSec = "14day";
+    RuntimeMaxUse = "100M";
+  };
 
   services.fstrim = {
     enable = true;

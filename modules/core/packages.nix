@@ -1,17 +1,30 @@
-{ config, pkgs, ... }:
-
-{ 
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
-    vim nano
-    pciutils usbutils
-    git jq psmisc glib
-    wget curl yt-dlp animdl
-    ripgrep dust tree
-    gcc gnumake pkg-config
-    dnsutils inetutils iproute2 netcat
-    mesa vulkan-tools
+    vim
+    nano
+    pciutils
+    usbutils
+    git
+    jq
+    psmisc
+    glib
+    wget
+    curl
+    yt-dlp
+    ripgrep
+    dust
+    tree
+    gcc
+    gnumake
+    pkg-config
+    dnsutils
+    inetutils
+    iproute2
+    netcat
+    mesa
+    vulkan-tools
 
-    polkit_gnome libsecret
+    libsecret
     udiskie
     networkmanager_dmenu
     ffmpegthumbnailer

@@ -1,16 +1,13 @@
-{ config, pkgs, ... }:
-
-{
+{pkgs, ...}: {
   home.packages = with pkgs; [
     kdePackages.qtstyleplugin-kvantum
-    #libsForQt5.qtstyleplugin-kvantum 
     /*
-    gruvbox-kvantum 
-    kvmarwaita 
-    catppuccin-kvantum 
-    rose-pine-kvantum 
-    ayu-theme-gtk 
-    themechanger 
+    gruvbox-kvantum
+    kvmarwaita
+    catppuccin-kvantum
+    rose-pine-kvantum
+    ayu-theme-gtk
+    themechanger
     */
 
     # GTK/Qt テーマ

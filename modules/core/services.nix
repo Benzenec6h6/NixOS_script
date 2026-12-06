@@ -19,17 +19,15 @@
     #power-profiles-daemon.enable = true;
   };
 
-  programs.mangowc = {
-    enable = true;
-  };
-  programs.niri = {
-    enable = true;
-    package = pkgs.niri-unstable;
-  };
+  #programs.niri = {
+  #  enable = true;
+  #  package = pkgs.niri-unstable;
+  #};
   programs.hyprland = {
     enable = true;
     withUWSM = true;
   };
+  /*
   programs.uwsm = {
     enable = true;
     waylandCompositors = {
@@ -42,13 +40,9 @@
         comment = "Scrollable-tile Wayland compositor";
         binPath = "/run/current-system/sw/bin/niri";
       };
-      mango = {
-        prettyName = "Mango";
-        comment = "Fast, feature-rich Wayland compositor based on dwl";
-        binPath = "/run/current-system/sw/bin/mango"; # 実際のバイナリパスに合わせる
-      };
     };
   };
+  */
   programs.xwayland.enable = true;
   programs.nix-index-database.comma.enable = true;
   programs.nix-ld.enable = true;
