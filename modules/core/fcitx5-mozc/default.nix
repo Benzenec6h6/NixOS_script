@@ -22,6 +22,18 @@
     };
   };
 
+  systemd.user.services.fcitx5-daemon = {
+    description = "Fcitx5 input method editor";
+    wantedBy = ["graphical-session.target"];
+    partOf = ["graphical-session.target"];
+    after = ["graphical-session.target"];
+    serviceConfig = {
+      ExecStart = "${pkgs.fcitx5}/bin/fcitx5";
+      Restart = "on-failure";
+      RestartSec = "1s";
+    };
+  };
+
   environment.systemPackages = [
     (pkgs.runCommand "fcitx5-custom-icons" {} ''
       mkdir -p $out/share/icons/hicolor/scalable/status

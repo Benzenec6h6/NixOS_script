@@ -5,7 +5,7 @@
 }: {
   programs.rofi = {
     enable = true;
-    cycle = true;
+
     package = pkgs.rofi;
 
     plugins = [
@@ -17,7 +17,8 @@
       pkgs.todofi-sh
     ];
 
-    extraConfig = {
+    settings = {
+      cycle = true;
       modi = "drun,run,window,calc";
       show-icons = true;
 

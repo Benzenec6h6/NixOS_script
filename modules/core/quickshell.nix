@@ -1,8 +1,4 @@
-{
-  pkgs,
-  vars,
-  ...
-}: {
+{pkgs, ...}: {
   environment.systemPackages = with pkgs; [
     # Qt6 related kits（for slove Qt5Compat problem）
     qt6.qt5compat
@@ -12,10 +8,8 @@
     qt6.qtdeclarative
     qt6.qtsvg
 
-    # alternate options
-    # libsForQt5.qt5compat
     kdePackages.qt5compat
-    libsForQt5.qt5.qtgraphicaleffects
+    qt5.qtgraphicaleffects
   ];
 
   # necessary environment variables

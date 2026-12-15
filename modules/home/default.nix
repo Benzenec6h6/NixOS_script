@@ -1,7 +1,5 @@
 {
-  pkgs,
   vars,
-  config,
   lib,
   ...
 }: {
@@ -32,7 +30,7 @@
       ./keepassxc.nix
       #./ladybird.nix
       ./lazygit.nix
-      ./niri.nix
+      #./niri.nix
       #./qutebrowser.nix
       ./rclone.nix
       ./stylix.nix

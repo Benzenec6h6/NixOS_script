@@ -7,8 +7,8 @@
   imports =
     [
       # --- 外部 Flake モジュール (inputsから直接インポート) ---
-      inputs.mango.nixosModules.mango
-      inputs.niri.nixosModules.niri
+      #inputs.niri.nixosModules.niri
+      inputs.shojiwm.nixosModules.default
       inputs.stylix.nixosModules.stylix
       inputs.home-manager.nixosModules.home-manager
       inputs.impermanence.nixosModules.impermanence
@@ -26,7 +26,7 @@
       ./bootloader.nix
       ./flatpak.nix
       ./fwupd.nix
-      ./hibernate.nix
+      #./hibernate.nix
       ./impermanence.nix
       ./networking.nix
       ./packages.nix
@@ -34,6 +34,7 @@
       ./security.nix
       ./services.nix
       ./stylix.nix
+      ./shojiwm
       ./tailscale.nix
       ./thunar.nix
       ./update.nix
