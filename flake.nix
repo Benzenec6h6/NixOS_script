@@ -51,6 +51,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    shoji-bar-4 = {
+      url = "github:bea4dev/shoji-bar-4";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     #niri = {
     #  url = "github:sodiboo/niri-flake";
     #  inputs.nixpkgs.follows = "nixpkgs";
