@@ -1,16 +1,18 @@
-#!/bin/bash
+#!/usr/bin/env bash
+# (writeShellApplication が set -euo pipefail を付けるので安全に書く)
 
-# Waybarが自動で以下の環境変数をセットして実行してくれます：
-# $STATUS     : "Charging", "Discharging", "Full" など
-# $CAPACITY    : バッテリー残量の数値（例: 25）
+BAT_DIR=$(find /sys/class/power_supply -maxdepth 1 -name 'BAT*' | head -n 1)
+[ -z "$BAT_DIR" ] && exit 0
+
+STATUS=$(cat "$BAT_DIR/status")
+CAPACITY=$(cat "$BAT_DIR/capacity")
 
 # 充電中・満充電時は何もしない
 if [ "$STATUS" = "Charging" ] || [ "$STATUS" = "Full" ]; then
     exit 0
 fi
 
-# Waybar側から引数で渡された $state を受け取る（"warning" や "critical"）
-STATE=$1
+STATE=${1:-}
 
 if [ "$STATE" = "critical" ]; then
     notify-send -u critical -i battery-empty \

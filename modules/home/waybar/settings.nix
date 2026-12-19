@@ -135,7 +135,10 @@
         "format-time" = "{H}h {M}min";
         "tooltip" = true;
         "tooltip-format" = "{timeTo} {power}w";
-        "on-update" = "battery-alert $state";
+        "events" = {
+          "on-discharging-warning" = "battery-alert warning";
+          "on-discharging-critical" = "battery-alert critical";
+        };
       };
       "bluetooth" = {
         "format" = " ";

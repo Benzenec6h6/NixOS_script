@@ -1,11 +1,10 @@
-{ config, pkgs, ... }:
-
-let
-  # 自前スクリプトのパッケージ。適宜インポートパスを合わせてください
-  brightness = pkgs.callPackage ./scripts/Brightness.nix {}; 
-  hyprlockConf = "${config.home.homeDirectory}/.config/hypr/hyprlock/hyprlock.conf";
-in
 {
+  config,
+  pkgs,
+  ...
+}: let
+  hyprlockConf = "${config.home.homeDirectory}/.config/hypr/hyprlock/hyprlock.conf";
+in {
   services.hypridle = {
     enable = true;
     settings = {
