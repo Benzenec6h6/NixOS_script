@@ -31,7 +31,7 @@
         "custom/separator#dot-line"
         "custom/weather"
         "custom/separator#dot-line"
-        "idle_inhibitor"
+        "custom/idle_inhibitor"
         "custom/hint"
       ];
 
@@ -251,16 +251,6 @@
           "(.*) - $term" = "> [$1]";
         };
       };
-      "idle_inhibitor" = {
-        "tooltip" = true;
-        "tooltip-format-activated" = "Idle_inhibitor active";
-        "tooltip-format-deactivated" = "Idle_inhibitor not active";
-        "format" = "{icon}";
-        "format-icons" = {
-          "activated" = " ";
-          "deactivated" = " ";
-        };
-      };
       "memory" = {
         "interval" = 10;
         "format" = "{used:0.1f}G 󰾆";
@@ -447,6 +437,34 @@
       #    "tooltip" = true;
       #    "tooltip-format" = "TLP power mode: {}";
       #};
+
+      "custom/idle_inhibitor" = {
+        "tooltip" = true;
+        "format" = "{icon}";
+        "format-icons" = {
+          "activated" = " ";
+          "deactivated" = " ";
+        };
+        "return-type" = "json";
+        "interval" = "once";
+        "signal" = 9; # 他の custom モジュールで 9 を使っていれば別の番号に変更
+        "exec" = ''
+          if systemctl --user is-active --quiet manual-idle-inhibit.service; then
+            printf '{"alt":"activated","class":"activated","tooltip":"Idle_inhibitor active"}\n'
+          else
+            printf '{"alt":"deactivated","class":"deactivated","tooltip":"Idle_inhibitor not active"}\n'
+          fi
+        '';
+        "on-click" = ''
+          if systemctl --user is-active --quiet manual-idle-inhibit.service; then
+            systemctl --user stop manual-idle-inhibit.service
+          else
+            systemd-run --user --collect --unit=manual-idle-inhibit \
+              systemd-inhibit --what=idle --who=waybar --why="Manual inhibit" sleep infinity
+          fi
+          pkill -RTMIN+9 waybar
+        '';
+      };
 
       "custom/tuned" = {
         "interval" = 10;

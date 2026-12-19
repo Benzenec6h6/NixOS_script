@@ -30,7 +30,7 @@
     /* 各種モジュールの共通テキスト色 */
     #custom-cava_mviz, #custom-playerctl, #window, #hyprland-window,
     #custom-swaync, #workspaces, #hyprland-workspaces, #clock,
-    #custom-weather, #idle_inhibitor, #custom-hint, #tray,
+    #custom-weather, #custom-idle_inhibitor, #custom-hint, #tray,
     #network.speed, #network, #group-audio, #group-mobo_drawer, #custom-wlogout {
         color: #${config.lib.stylix.colors.base06};
         padding: 0 6px;
@@ -57,7 +57,7 @@
         color: #${config.lib.stylix.colors.base0D}; /* Sapphire */
     }
 
-    #idle_inhibitor {
+    ##custom-idle_inhibitor {
         color: #${config.lib.stylix.colors.base0B}; /* Teal */
     }
 
