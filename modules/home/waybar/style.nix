@@ -57,7 +57,7 @@
         color: #${config.lib.stylix.colors.base0D}; /* Sapphire */
     }
 
-    ##custom-idle_inhibitor {
+    #custom-idle_inhibitor {
         color: #${config.lib.stylix.colors.base0B}; /* Teal */
     }
 
