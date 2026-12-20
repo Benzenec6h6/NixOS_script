@@ -19,7 +19,6 @@
       inputs.nix-flatpak.nixosModules.nix-flatpak
 
       # --- 内部モジュール ---
-      ./fcitx5-mozc
       ./scripts
       ./audio.nix
       ./base.nix

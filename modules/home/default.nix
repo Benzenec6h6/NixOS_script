@@ -6,6 +6,7 @@
   imports =
     [
       ./fastfetch
+      ./fcitx5-mozc
       ./hyprland
       ./mpv
       ./neovim
