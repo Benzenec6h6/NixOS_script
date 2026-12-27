@@ -26,6 +26,9 @@
         monitor = hostMonitors.${vars.host};
       })}
   '';
+
+  keybindData = import ./keybinddata.nix {inherit lib vars;};
+  keybindsJson = pkgs.writeText "keybinds.json" (builtins.toJSON keybindData);
 in {
   wayland.windowManager.hyprland = {
     enable = true;
@@ -43,6 +46,6 @@ in {
   xdg.configFile = {
     "hypr/vars.lua".source = varsLua;
     "hypr/keybinds.lua".source = ./keybinds.lua;
-    "hypr/keybinds.json".text = "[]";
+    "hypr/keybinds.json".source = keybindsJson;
   };
 }
