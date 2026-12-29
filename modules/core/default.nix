@@ -28,6 +28,7 @@
       #./hibernate.nix
       ./impermanence.nix
       ./networking.nix
+      ./nh.nix
       ./packages.nix
       ./quickshell.nix
       ./security.nix

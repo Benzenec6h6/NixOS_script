@@ -1,4 +1,4 @@
-{pkgs, ...}: {
+{...}: {
   programs.direnv = {
     enable = true;
     enableZshIntegration = true;
@@ -6,6 +6,7 @@
   };
 
   # --- 2. nh (Nix Helper) (最小構成) ---
+  /*
   programs.nh = {
     enable = true;
     # OSかHome Manager、メインで使っているflakeのパスを指定（任意）
@@ -18,6 +19,7 @@
       dates = "weekly";
     };
   };
+  */
   nix.gc.automatic = false;
 
   programs.fzf = {
